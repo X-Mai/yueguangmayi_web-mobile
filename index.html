@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>月光蚁旅 · 拾起星光，点亮花园</title>
+  <meta name="description" content="轻点货箱，带领小小蚁队搬运同色彩砖。在月光花园里完成拼图、收集画卷，和伙伴一起探索花径。">
+  <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#281c4e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="月光蚁旅">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:title" content="月光蚁旅">
+  <meta property="og:description" content="拾起星光，点亮花园。和小小蚁队一起开启月光旅程。">
+  <meta property="og:image" content="brand/share-card.png">
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="full-screen" content="yes">
+  <meta name="x5-fullscreen" content="true">
+  <meta name="360-fullscreen" content="true">
+  <meta name="x5-page-mode" content="app">
+  <link rel="icon" type="image/png" href="brand/icon.png">
+  <link rel="apple-touch-icon" href="brand/icon.png">
+  <link rel="manifest" href="brand/manifest.webmanifest">
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <style>
+    body { background:#281c4e; }
+    #brand-loading { position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;background:#281c4e url('brand/launch-poster.png') center/cover no-repeat;color:#ffe6a3;font-family:system-ui,sans-serif;box-sizing:border-box; }
+    #brand-stage { position:absolute;bottom:max(4%,24px);font-size:13px;color:#e4d4ff;letter-spacing:.06em;text-shadow:0 2px 8px #23163c;text-align:center; }
+  
+.loading-footer{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:min(76vw,320px);padding:18px 20px;background:transparent;border:0;color:#fff0cf;text-align:center;font-size:15px}.loading-footer #brand-stage{position:static;display:block;font-size:15px;letter-spacing:0}.loading-track{height:9px;background:#201332;border:1px solid #a17cb4;border-radius:8px;margin-top:14px;overflow:hidden}#brand-progress{display:block;width:0;height:100%;background:#7bdbc9;border-radius:8px;transition:width .18s ease}
+</style>
+</head>
+<body>
+  <div id="brand-loading" role="status" aria-label="月光蚁旅正在加载"><div class="loading-footer"><span id="brand-stage">正在唤醒月光花园…</span><div class="loading-track"><i id="brand-progress"></i></div></div></div>
+  <div id="GameDiv" cc_exact_fit_screen="true"><div id="Cocos3dGameContainer"><canvas id="GameCanvas" aria-label="月光蚁旅游戏画面" oncontextmenu="event.preventDefault()" tabindex="99"></canvas></div></div>
+  <noscript>开启 JavaScript 后，小蚁才能带你探索月光花园。</noscript>
+  
+
+<!-- Polyfills bundle. -->
+
+<script src="src/polyfills.bundle.js" charset="utf-8"> </script>
+
+
+<!-- SystemJS support. -->
+<script src="src/system.bundle.js" charset="utf-8"> </script>
+
+<!-- Import map -->
+<script src="src/import-map.json" type="systemjs-importmap" charset="utf-8"> </script>
+
+<script>
+    System.import('./index.js').catch(function(err) { console.error(err); })
+</script>
+
+</body>
+</html>
